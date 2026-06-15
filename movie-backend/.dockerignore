@@ -1,0 +1,16 @@
+.git/
+.gitignore
+.dockerignore
+Dockerfile
+venv/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+tests/
+# We want to exclude movies.db if the host version is mounted dynamically, or we can include it as seed database
+# Exclude uploads/ to avoid bundling local uploads into the container image
+app/uploads/

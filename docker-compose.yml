@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./movie-backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persist the SQLite database and any uploaded movie images on the host machine
+      - ./movie-backend/movies.db:/workspace/movies.db
+      - ./movie-backend/app/uploads:/workspace/app/uploads
+    restart: always
+
+  frontend:
+    build:
+      context: ./movie-frontend
+      dockerfile: Dockerfile
+      args:
+        # Passes the backend URL during the build step so Vite embeds it correctly
+        - VITE_BACKEND_URL=http://localhost:8000
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: always
